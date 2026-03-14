@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Source+Sans+3:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #f7f2ea;
+  --bg-accent: #efe5d7;
+  --panel: #fffaf3;
+  --panel-2: #f3ede2;
+  --text: #2c2a27;
+  --text-muted: #6b6257;
+  --border: #d8cdbd;
+  --accent: #14b8a6;
+  --shadow:
+    rgba(60, 45, 20, 0.16) 0 20px 40px -20px,
+    rgba(20, 14, 5, 0.08) 0 6px 18px -10px;
+
+  --sans: 'Source Sans 3', sans-serif;
+  --heading: 'Space Grotesk', sans-serif;
+
+  font: 16px/150% var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, #f9f6f0, transparent 55%),
+    radial-gradient(circle at 20% 20%, #e7f5f1, transparent 35%),
+    linear-gradient(120deg, var(--bg) 0%, var(--bg-accent) 100%);
+}
+
+#root {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading);
+  font-weight: 600;
+  color: var(--text);
+}
+
+h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  margin: 0 0 12px;
+}
+
+p {
+  margin: 0;
+}
