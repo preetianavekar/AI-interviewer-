@@ -1,16 +1,109 @@
-# React + Vite
+# AI-Driven Automated Interviewer for Project Presentations
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A hackathon-ready system that listens to a student's project presentation (screen + speech), generates adaptive interview questions in real time, and produces scoring + feedback on technical depth, clarity, originality, and implementation.
 
-Currently, two official plugins are available:
+## Problem
+- Students present complex projects, but manual evaluation is inconsistent and time-consuming.
+- No real-time, adaptive questioning based on what is shown and said.
+- Need a low-bandwidth, demo-friendly solution for live presentations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Solution
+This project simulates a live AI interviewer:
+- Ingests screen text (OCR) and speech transcript (STT)
+- Generates context-aware questions
+- Produces scores + feedback
+- Designed for hackathons and fast demos
 
-## React Compiler
+## Key Features
+- OCR/STT input ingestion (text-first for demos)
+- Adaptive question generation
+- Follow-up prompts based on responses
+- Scoring: Technical Depth, Clarity, Originality, Implementation
+- Session storage (in-memory for demo)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Architecture (Hackathon MVP)
+```
+Screen Share -> OCR Text
+Speech Audio -> STT Transcript
+        |
+        v
+Content Fusion + Question Generator
+        |
+        v
+Scores + Feedback
+```
 
-## Expanding the ESLint configuration
+## API Endpoints
+Base URL: http://localhost:5000
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- POST /api/ingest/audio
+  Accepts { "transcript": "..." } (demo) or { "audioBase64": "..." } (returns STT not configured)
+
+- POST /api/ingest/screen
+  Accepts { "ocrText": "..." } (demo) or { "imageBase64": "..." } (returns OCR not configured)
+
+- POST /api/ai/questions
+  Accepts { "screenText": "...", "speechText": "...", "notes": "..." }
+
+- POST /api/score
+  Accepts { "screenText": "...", "speechText": "...", "notes": "...", "responses": [] }
+
+- POST /api/pipeline
+  Full pipeline:
+  { "ocrText": "...", "transcript": "...", "uiNotes": "...", "codeNotes": "...", "diagramNotes": "...", "responses": [] }
+
+- GET /api/session/:id
+  Fetch stored interview session
+
+## Tech Stack
+Frontend
+- React + Vite
+- Custom CSS UI
+
+Backend
+- Node.js + Express
+- In-memory session store
+
+AI Logic (Hackathon-ready heuristics)
+- Keyword-based question generation
+- Scoring for evaluation categories
+- Follow-up logic based on response depth
+
+## Getting Started
+
+Backend
+```
+cd backend
+node server.js
+```
+Runs at http://localhost:5000
+
+Frontend
+```
+cd frontend/frontend
+npm install
+npm run dev
+```
+Runs at http://localhost:5173
+
+## Demo Input Example
+```
+{
+  "ocrText": "Slides show OCR + STT pipeline and rubric heatmap",
+  "transcript": "We run OCR on frames and adapt questions based on topic drift. Latency is 1.8s.",
+  "uiNotes": "Live dashboard with rubric coverage",
+  "codeNotes": "Node + React + Mongo + Redis",
+  "diagramNotes": "Capture -> preprocess -> OCR/STT -> topic model -> generator",
+  "responses": ["We prioritized low bandwidth delivery."]
+}
+```
+
+## Roadmap
+- Plug in real OCR (Tesseract or Vision API)
+- Plug in real STT (Whisper or cloud STT)
+- Replace heuristic scoring with LLM-based evaluation
+- Persist sessions in MongoDB
+- Live WebRTC screen/audio capture
+
+## License
+MIT
